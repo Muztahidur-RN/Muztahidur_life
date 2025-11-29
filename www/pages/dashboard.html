@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Dashboard</title>
+  <link rel="stylesheet" href="../assets/css/page-style.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <a href="../index.html" class="back">←</a>
+    <h1>My Dashboard</h1>
+  </header>
+
+  <main class="section">
+    <div class="auth-wrapper">
+      <h2 class="auth-title" id="greeting">Hi, student</h2>
+      <p class="auth-sub">From here you can open your study routine, weekly routine and more.</p>
+      <div class="form-row">
+        <a class="btn-primary" href="routine-create.html">Create weekly routine</a>
+      </div>
+      <div class="form-row" style="margin-top:8px;">
+        <a class="btn-primary" href="routine-view.html">View saved routines</a>
+      </div>
+      <div class="form-row" style="margin-top:8px;">
+        <a class="btn-primary" href="study.html">Open study routine</a>
+      </div>
+      <div class="form-row" style="margin-top:8px;">
+        <a class="btn-primary" href="exercise.html">Open exercise routine</a>
+      </div>
+      <div class="form-row" style="margin-top:8px;">
+        <a class="btn-primary" href="clock.html">Open clock & alarms</a>
+      </div>
+      <div class="form-row" style="margin-top:8px;">
+        <button id="logoutBtn" class="btn-primary" type="button">Log out</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    window.pageKey = "dashboard";
+  </script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+  <script src="../assets/js/script.js"></script>
+
+</body>
+
+</html>

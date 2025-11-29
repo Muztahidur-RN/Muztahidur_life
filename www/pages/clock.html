@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clock & Alarm</title>
+  <link rel="stylesheet" href="../assets/css/page-style.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <a href="../index.html" class="back">←</a>
+    <h1>Clock & Alarm</h1>
+  </header>
+
+  <main class="section">
+    <section class="clock-wrapper">
+      <div id="clockDisplay" class="clock-display">00:00:00</div>
+      <p class="clock-note">Alarms will ring while this page is open.</p>
+    </section>
+
+    <section class="task-card" style="margin-top:20px;">
+      <div class="task-header">
+        <h2>Today&apos;s alarms</h2>
+        <span class="time-label">From weekly routine</span>
+      </div>
+      <div id="alarmList" class="routine-list"></div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <p>Note: Web alarms can only work while the app is open in front.</p>
+  </footer>
+
+  <script>
+    window.pageKey = "clock";
+  </script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+  <script src="../assets/js/script.js"></script>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      const time = now.toLocaleTimeString();
+      document.getElementById("clockDisplay").textContent = time;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    const alarmTimes = [];
+    function checkAlarms() {
+      if (!alarmTimes.length) return;
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      const current = hh + ":" + mm;
+      alarmTimes.forEach(a => {
+        if (!a.triggered && a.time === current) {
+          a.triggered = true;
+          alert("Alarm: " + a.label + " (" + a.time + ")");
+          try {
+            const audio = new Audio("https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg");
+            audio.play();
+          } catch (e) { }
+        }
+      });
+    }
+    setInterval(checkAlarms, 30000);
+    window.__alarmTimes = alarmTimes;
+  </script>
+</body>
+
+</html>

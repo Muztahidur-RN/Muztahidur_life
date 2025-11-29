@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Study Routine</title>
+  <link rel="stylesheet" href="../assets/css/page-style.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <a href="../index.html" class="back">←</a>
+    <h1>Study Routine</h1>
+  </header>
+
+  <main class="section">
+
+    <article class="task-card">
+      <div class="task-header">
+        <h2>Morning Study</h2>
+        <span class="time-label">12 AM – 11 AM</span>
+      </div>
+      <p class="task-body">Best time for new hard topics and problem solving.</p>
+      <ul class="task-list">
+        <li><input type="checkbox" data-task-id="morning-math" /> <span>Higher Math practice</span></li>
+        <li><input type="checkbox" data-task-id="morning-physics" /> <span>Physics problems</span></li>
+        <li><input type="checkbox" data-task-id="morning-english" /> <span>English reading & writing</span></li>
+      </ul>
+    </article>
+
+    <article class="task-card">
+      <div class="task-header">
+        <h2>Noon Study</h2>
+        <span class="time-label">12 PM – 5 PM</span>
+      </div>
+      <p class="task-body">Use this time for understanding, notes and ICT work.</p>
+      <ul class="task-list">
+        <li><input type="checkbox" data-task-id="noon-chemistry" /> <span>Chemistry 1st/2nd paper</span></li>
+        <li><input type="checkbox" data-task-id="noon-ict" /> <span>ICT theory / practical</span></li>
+        <li><input type="checkbox" data-task-id="noon-biology" /> <span>Biology topics & diagrams</span></li>
+      </ul>
+    </article>
+
+    <article class="task-card">
+      <div class="task-header">
+        <h2>Night Study</h2>
+        <span class="time-label">4 PM – 11 PM</span>
+      </div>
+      <p class="task-body">Quiet revision time. Prepare for next day.</p>
+      <ul class="task-list">
+        <li><input type="checkbox" data-task-id="night-revision" /> <span>Revision of today&apos;s subjects</span></li>
+        <li><input type="checkbox" data-task-id="night-bangla" /> <span>Bangla 1st / 2nd paper</span></li>
+        <li><input type="checkbox" data-task-id="night-plan" /> <span>Plan routine for tomorrow</span></li>
+      </ul>
+    </article>
+
+  </main>
+
+  <footer class="page-footer">
+    <p>Tip: try to complete at least one task in each time block.</p>
+  </footer>
+
+  <script>
+    window.pageKey = "study";
+  </script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+  <script src="../assets/js/script.js"></script>
+
+</body>
+
+</html>

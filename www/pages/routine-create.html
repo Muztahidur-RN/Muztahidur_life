@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Create Weekly Routine</title>
+  <link rel="stylesheet" href="../assets/css/page-style.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <a href="dashboard.html" class="back">←</a>
+    <h1>Create Routine</h1>
+  </header>
+
+  <main class="section">
+    <div class="auth-wrapper">
+      <h2 class="auth-title">New routine entry</h2>
+      <p class="auth-sub">Choose day, type (study / exercise / alarm), subject or label and time block. Data is saved
+        online.</p>
+      <form id="routineForm">
+        <div class="form-row">
+          <label for="rtype">Routine type</label>
+          <select id="rtype" name="rtype" required>
+            <option value="">Select type</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="day">Day of week</label>
+          <select id="day" name="day" required>
+            <option value="">Select day</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="block">Time block</label>
+          <select id="block" name="block" required>
+            <option value="">Select block</option>
+          </select>
+        </div>
+
+        <div class="form-row" id="subjectRow">
+          <label for="subject">Study subject</label>
+          <select id="subject" name="subject">
+            <option value="">Select subject</option>
+          </select>
+        </div>
+
+        <div class="form-row hidden" id="exerciseRow">
+          <label for="exerciseType">Exercise type</label>
+          <select id="exerciseType" name="exerciseType">
+            <option value="">Select exercise type</option>
+          </select>
+        </div>
+
+        <div class="form-row hidden" id="alarmRow">
+          <label for="alarmLabel">Alarm label</label>
+          <input id="alarmLabel" name="alarmLabel" placeholder="e.g. Fajr, Study, Exercise" />
+          <label for="alarmTime" style="margin-top:6px;">Alarm time</label>
+          <input id="alarmTime" name="alarmTime" type="time" />
+        </div>
+
+        <button class="btn-primary" type="submit">Save routine entry</button>
+      </form>
+      <div class="link-row">
+        <a class="link" href="routine-view.html">View my weekly routine</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    window.pageKey = "routine-create";
+  </script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+  <script src="../assets/js/script.js"></script>
+
+</body>
+
+</html>

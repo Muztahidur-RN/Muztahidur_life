@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Exercise Routine</title>
+  <link rel="stylesheet" href="../assets/css/page-style.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <a href="../index.html" class="back">←</a>
+    <h1>Exercise Routine</h1>
+  </header>
+
+  <main class="section">
+    <article class="task-card">
+      <div class="task-header">
+        <h2>Today&apos;s Exercise Checklist</h2>
+        <span class="time-label">Flexible</span>
+      </div>
+      <p class="task-body">Use this checklist with your weekly exercise routine.</p>
+      <ul class="task-list">
+        <li><input type="checkbox" data-task-id="ex-warmup" /> <span>Warm-up (5–10 min)</span></li>
+        <li><input type="checkbox" data-task-id="ex-main" /> <span>Main workout set</span></li>
+        <li><input type="checkbox" data-task-id="ex-cooldown" /> <span>Cool down & stretching</span></li>
+      </ul>
+    </article>
+  </main>
+
+  <footer class="page-footer">
+    <p>Use the weekly routine page to plan different exercise types for each day.</p>
+  </footer>
+
+  <script>
+    window.pageKey = "exercise";
+  </script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+  <script src="../assets/js/script.js"></script>
+  
+</body>
+
+</html>

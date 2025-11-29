@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BlinkHub Daily Routine</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+
+<body>
+  <header class="hero">
+    <div class="hero-top">
+      <div class="hero-title-group">
+        <h1>BlinkHub Routine</h1>
+        <p class="hero-sub">Your daily HSC science study & life planner.</p>
+      </div>
+      <div class="hero-actions">
+        <a href="pages/login.html" class="small-btn ghost" id="loginLink">Log in</a>
+        <a href="pages/signup.html" class="small-btn primary" id="signupLink">Sign up</a>
+        <a href="pages/dashboard.html" class="small-btn primary hidden" id="dashboardLink">Dashboard</a>
+        <button id="themeToggle" class="theme-btn" aria-label="Toggle theme">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <section class="info-banner">
+      <p id="bannerText"><strong>Tip:</strong> create an account to save your routines in the cloud and sync across
+        devices.</p>
+    </section>
+
+    <section id="todaySection" class="today-section hidden">
+      <div class="today-header-row">
+        <h2 class="today-title">Today&apos;s Routine</h2>
+        <div class="day-selector-row">
+          <label for="daySelector">See another day:</label>
+          <select id="daySelector">
+            <option value="today">Today (auto)</option>
+            <option value="Saturday">Saturday</option>
+            <option value="Sunday">Sunday</option>
+            <option value="Monday">Monday</option>
+            <option value="Tuesday">Tuesday</option>
+            <option value="Wednesday">Wednesday</option>
+            <option value="Thursday">Thursday</option>
+            <option value="Friday">Friday</option>
+          </select>
+        </div>
+      </div>
+      <div class="today-grid">
+        <div class="today-column">
+          <h3>Study</h3>
+          <div id="todayStudy"></div>
+        </div>
+        <div class="today-column">
+          <h3>Exercise</h3>
+          <div id="todayExercise"></div>
+        </div>
+        <div class="today-column">
+          <h3>Alarms</h3>
+          <div id="todayAlarms"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card-grid">
+      <a href="pages/study.html" class="pro-card">
+        <div class="pro-icon">📚</div>
+        <div class="pro-text">
+          <h2>Study Routine</h2>
+          <p>Morning / Noon / Afternoon / Night — track HSC science subjects.</p>
+        </div>
+      </a>
+
+      <a href="pages/exercise.html" class="pro-card">
+        <div class="pro-icon">💪</div>
+        <div class="pro-text">
+          <h2>Exercise Routine</h2>
+          <p>Personal exercise tasks with checkboxes and weekly plan.</p>
+        </div>
+      </a>
+
+      <a href="pages/clock.html" class="pro-card">
+        <div class="pro-icon">⏰</div>
+        <div class="pro-text">
+          <h2>Clock & Alarm</h2>
+          <p>Digital clock + in-app alarms (requires app open).</p>
+        </div>
+      </a>
+
+      <a href="pages/routine-create.html" class="pro-card">
+        <div class="pro-icon">🗓️</div>
+        <div class="pro-text">
+          <h2>Create Weekly Routine</h2>
+          <p>Choose HSC subjects, exercise plan or alarms for each day.</p>
+        </div>
+      </a>
+
+      <a href="pages/routine-view.html" class="pro-card">
+        <div class="pro-icon">📆</div>
+        <div class="pro-text">
+          <h2>My Saved Routines</h2>
+          <p>View all study, exercise and alarm entries saved online.</p>
+        </div>
+      </a>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>BlinkHub · Daily Routine</p>
+  </footer>
+
+  <script>
+    window.pageKey = "home";
+  </script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+  <script src="assets/js/script.js"></script>
+
+</body>
+
+</html>

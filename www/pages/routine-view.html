@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Weekly Routine</title>
+  <link rel="stylesheet" href="../assets/css/page-style.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <a href="dashboard.html" class="back">←</a>
+    <h1>My Weekly Routine</h1>
+  </header>
+
+  <main class="section">
+    <div class="auth-wrapper">
+      <h2 class="auth-title">Saved entries</h2>
+      <p class="auth-sub">These are your study, exercise and alarm routines stored in Firestore.</p>
+      <div id="routineList" class="routine-list"></div>
+      <div class="link-row">
+        <a class="link" href="routine-create.html">Add more routine entries</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    window.pageKey = "routine-view";
+  </script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+  <script src="../assets/js/script.js"></script>
+
+</body>
+
+</html>

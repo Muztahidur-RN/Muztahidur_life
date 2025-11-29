@@ -1,0 +1,251 @@
+/* Shared theme variables */
+:root {
+  --bg: #f3f4f6;
+  --text: #111827;
+  --glass: rgba(255, 255, 255, 0.85);
+  --topbar: linear-gradient(135deg, #6366f1, #4f46e5);
+  --shadow: rgba(15, 23, 42, 0.18);
+  --primary: #4f46e5;
+}
+
+body[data-theme="dark"] {
+  --bg: #020617;
+  --text: #e5e7eb;
+  --glass: rgba(15, 23, 42, 0.9);
+  --topbar: linear-gradient(135deg, #020617, #111827);
+  --shadow: rgba(0, 0, 0, 0.7);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+  background: radial-gradient(circle at top, #dbeafe 0, var(--bg) 45%);
+  color: var(--text);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.hidden { display: none !important; }
+
+/* Top Bar */
+.topbar {
+  background: var(--topbar);
+  color: white;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom-left-radius: 22px;
+  border-bottom-right-radius: 22px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.5);
+}
+
+.back {
+  color: white;
+  font-size: 18px;
+  text-decoration: none;
+}
+
+.topbar h1 {
+  flex: 1;
+  text-align: center;
+  margin: 0;
+  font-size: 20px;
+}
+
+/* Sections */
+.section {
+  padding: 20px 16px 26px;
+  max-width: 720px;
+  margin: auto;
+}
+
+/* Cards */
+.task-card {
+  background: var(--glass);
+  padding: 16px 18px;
+  border-radius: 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 10px 26px var(--shadow);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.task-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px var(--shadow);
+}
+
+.task-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.task-header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.time-label {
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.1);
+  color: #1d4ed8;
+}
+
+body[data-theme="dark"] .time-label {
+  background: rgba(96, 165, 250, 0.18);
+  color: #bfdbfe;
+}
+
+.task-body {
+  margin-top: 8px;
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+/* Checkbox row */
+.task-list {
+  margin-top: 10px;
+  padding-left: 0;
+  list-style: none;
+}
+
+.task-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.task-list input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+}
+
+/* Simple footer */
+.page-footer {
+  text-align: center;
+  font-size: 11px;
+  opacity: 0.65;
+  padding-bottom: 14px;
+}
+
+/* Clock page */
+.clock-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 32px;
+}
+
+.clock-display {
+  font-size: 40px;
+  font-weight: 600;
+  padding: 16px 24px;
+  border-radius: 18px;
+  background: var(--glass);
+  box-shadow: 0 12px 30px var(--shadow);
+  letter-spacing: 0.12em;
+}
+
+.clock-note {
+  margin-top: 10px;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+/* Auth + forms */
+.auth-wrapper {
+  max-width: 420px;
+  margin: 24px auto;
+  background: var(--glass);
+  padding: 22px 20px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px var(--shadow);
+}
+
+.auth-title {
+  margin-top: 0;
+  margin-bottom: 6px;
+  font-size: 22px;
+}
+
+.auth-sub {
+  margin-top: 0;
+  margin-bottom: 18px;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.form-row {
+  margin-bottom: 10px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+input, select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.8);
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+}
+
+body[data-theme="dark"] input,
+body[data-theme="dark"] select {
+  background: rgba(15, 23, 42, 0.85);
+  color: var(--text);
+  border-color: rgba(148, 163, 184, 0.9);
+}
+
+.btn-primary {
+  width: 100%;
+  margin-top: 6px;
+  padding: 9px 0;
+  border-radius: 999px;
+  border: none;
+  background: var(--primary);
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.link-row {
+  margin-top: 10px;
+  font-size: 12px;
+  text-align: center;
+}
+
+a.link {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+/* Routine list */
+.routine-list {
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.routine-item {
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.7);
+  margin-bottom: 8px;
+}
+
+body[data-theme="dark"] .routine-item {
+  background: rgba(15, 23, 42, 0.85);
+}
